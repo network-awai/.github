@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-github-v1",
+  "ontologyApiName": "networkAwaiGithub",
+  "ontologySha256": "c68fd72e5258af294af72678dc74c5bffb824a5c6ee34f3a3973f2b54e88d4b5",
+  "ontologyMetadataSha256": "366cca4e126b337abe84be658cde6d5bf83f0348ff4a1b238b7b77e57dee3d18",
+  "sdkTreeSha256": "7c244165357732814fcf85157dc4e51cebedb9057ba7cb5151a7cd0b999b0db9",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "57ffe41def4f38662b767515750c680eac2d552b3ea7b41357924e3daed539eb"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "fc0de40efce2961bc9d8ee7b1824a21d45442fa1648b7d88a413bea4e1a459c5"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "af50cac966141d571d47decb25c8d0d8f43ec105cb5de21e650c76f00c3a2522"
+    },
+    {
+      "path": "sdk/ontology/actions/approveBrandAsset.ts",
+      "sha256": "4a0bc2d9a8e9dbef4acdf6dc04961b7dcef60c5b1b4bad00b5d53be565e40020"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivatePointer.ts",
+      "sha256": "0a549a3f7e57ec41600141a9346454c884c118ff5959b2d78eaa162c97590da3"
+    },
+    {
+      "path": "sdk/ontology/actions/publishProfile.ts",
+      "sha256": "ab490250ca82f592b3b0301bd6464553f702740eb115b33ce7f61dc3dad29c96"
+    },
+    {
+      "path": "sdk/ontology/actions/registerRepositoryFile.ts",
+      "sha256": "56a941ba9727fe18398bce00c1c863d0a6af9d1d6018a333beb8a61f6056a904"
+    },
+    {
+      "path": "sdk/ontology/actions/reorderSection.ts",
+      "sha256": "59c7376649e6fbfc68ae1b965d7eecf465d296824ea4097fcf95a2c766421d72"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a883271cff653a529445f66769af07dbab93a44a1ae565089b64792997bf97a2"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "55a34d112553d6085feb47aba90a8cc8ebc7a4b3189a3af88945ce674e512ebf"
+    },
+    {
+      "path": "sdk/ontology/objects/BrandAsset.ts",
+      "sha256": "6ec558e577a82bc9fb1a09d24da343bbea7c946b7ae9ed41ced25b2be7b3352f"
+    },
+    {
+      "path": "sdk/ontology/objects/DocumentationPointer.ts",
+      "sha256": "56d4f85625dcb1390d888c168e036447697d28dd8d05ad2a7d117ed4ca518984"
+    },
+    {
+      "path": "sdk/ontology/objects/OrganizationProfile.ts",
+      "sha256": "b6b90d0baf24a41e46f5341baf011f95a313267d1f4b241fc264638d1806904e"
+    },
+    {
+      "path": "sdk/ontology/objects/ProfileSection.ts",
+      "sha256": "7bf33f0aa49805ce80247a713b48d00eb6f2ae66ef882cb08f1555056bd05ad8"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryFile.ts",
+      "sha256": "5d2d2e30dbab01a595fc0f79c5e3e78e62b0bf61ec81659a43b0ca97771ad560"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
