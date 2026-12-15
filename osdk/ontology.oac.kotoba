@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/.github
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.awaiorgprofile.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "network-awai/.github")
+  (:iri-base "https://itonami.cloud/ns/awai-org-profile#")
+
+  (class :awai-org-profile/OrganizationProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:awai-org-profile/DomainGovernedArtifact])
+    (:primary-key :awai-org-profile/entityId)
+    (:required [:awai-org-profile/entityId :awai-org-profile/orgHandle :awai-org-profile/displayName :awai-org-profile/websiteUrl :awai-org-profile/isActive :awai-org-profile/lastUpdated])
+    (:invariant "A profile must have at least one approved BrandAsset before isActive can be set to true.")
+    (:meaning "Governs the lifecycle of an OrganizationProfile from draft to published."))
+
+  (class :awai-org-profile/BrandAsset
+    (:extends [:kotoba/Resource])
+    (:implements [:awai-org-profile/DomainGovernedArtifact])
+    (:primary-key :awai-org-profile/entityId)
+    (:required [:awai-org-profile/entityId :awai-org-profile/assetPath :awai-org-profile/assetPurpose :awai-org-profile/fileSizeBytes :awai-org-profile/isApproved :awai-org-profile/uploadedAt])
+    (:invariant "isApproved must be true before any asset is referenced in the public profile rendering.")
+    (:meaning "Enforces that no BrandAsset is displayed publicly without explicit approval."))
+
+  (class :awai-org-profile/ProfileSection
+    (:extends [:kotoba/Resource])
+    (:implements [:awai-org-profile/DomainGovernedArtifact])
+    (:primary-key :awai-org-profile/entityId)
+    (:required [:awai-org-profile/entityId :awai-org-profile/sectionTitle :awai-org-profile/contentSummary :awai-org-profile/displayOrder :awai-org-profile/isVisible])
+    (:invariant "displayOrder values must be unique and positive across all sections of a given profile.")
+    (:meaning "Ensures ProfileSections maintain a consistent and deterministic display order."))
+
+  (class :awai-org-profile/DocumentationPointer
+    (:extends [:kotoba/Resource])
+    (:implements [:awai-org-profile/DomainGovernedArtifact])
+    (:primary-key :awai-org-profile/entityId)
+    (:required [:awai-org-profile/entityId :awai-org-profile/targetRepo :awai-org-profile/pointerUrl :awai-org-profile/pointerType :awai-org-profile/isActive :awai-org-profile/addedAt])
+    (:invariant "isActive must be false if pointerUrl returns a 404 or unreachable response.")
+    (:meaning "Validates that DocumentationPointers resolve to reachable external targets."))
+
+  (class :awai-org-profile/RepositoryFile
+    (:extends [:kotoba/Resource])
+    (:implements [:awai-org-profile/DomainGovernedArtifact])
+    (:primary-key :awai-org-profile/entityId)
+    (:required [:awai-org-profile/entityId :awai-org-profile/filePath :awai-org-profile/fileExtension :awai-org-profile/isBinary :awai-org-profile/lastCommitHash :awai-org-profile/committedAt])
+    (:invariant "lastCommitHash must match the current HEAD for the tracked branch before the file is considered current.")
+    (:meaning "Tracks repository file provenance and ensures consistency with version control."))
+
+  (relation :awai-org-profile/hasBrandAsset
+    (:from :awai-org-profile/OrganizationProfile)
+    (:to :awai-org-profile/BrandAsset)
+    (:foreign-key :awai-org-profile/entityId))
+
+  (relation :awai-org-profile/containsSection
+    (:from :awai-org-profile/OrganizationProfile)
+    (:to :awai-org-profile/ProfileSection)
+    (:foreign-key :awai-org-profile/entityId))
+
+  (relation :awai-org-profile/referencesDocumentation
+    (:from :awai-org-profile/OrganizationProfile)
+    (:to :awai-org-profile/DocumentationPointer)
+    (:foreign-key :awai-org-profile/entityId))
+
+  (relation :awai-org-profile/storesFile
+    (:from :awai-org-profile/BrandAsset)
+    (:to :awai-org-profile/RepositoryFile)
+    (:foreign-key :awai-org-profile/entityId))
+
+  (relation :awai-org-profile/linksToPointer
+    (:from :awai-org-profile/ProfileSection)
+    (:to :awai-org-profile/DocumentationPointer)
+    (:foreign-key :awai-org-profile/entityId))
+
+  (action :awai-org-profile/publish-profile
+    (:target :awai-org-profile/OrganizationProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets the organization profile to active and triggers a sync to the GitHub organization overview page."))
+
+  (action :awai-org-profile/approve-brand-asset
+    (:target :awai-org-profile/BrandAsset)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a brand asset as approved for public display on the organization profile."))
+
+  (action :awai-org-profile/reorder-section
+    (:target :awai-org-profile/ProfileSection)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the display order of a profile section within the organization overview."))
+
+  (action :awai-org-profile/deactivate-pointer
+    (:target :awai-org-profile/DocumentationPointer)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a documentation pointer as inactive so it no longer appears on the public profile."))
+
+  (action :awai-org-profile/register-repository-file
+    (:target :awai-org-profile/RepositoryFile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new file from the repository into the ontology for tracking and governance."))
+
+)
