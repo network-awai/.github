@@ -1,9 +1,9 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.network-awai-github-v1",
   "ontologyApiName": "networkAwaiGithub",
-  "ontologySha256": "c68fd72e5258af294af72678dc74c5bffb824a5c6ee34f3a3973f2b54e88d4b5",
-  "ontologyMetadataSha256": "366cca4e126b337abe84be658cde6d5bf83f0348ff4a1b238b7b77e57dee3d18",
-  "sdkTreeSha256": "7c244165357732814fcf85157dc4e51cebedb9057ba7cb5151a7cd0b999b0db9",
+  "ontologySha256": "d14336c94579a6c7c420b0345ff33358e2f332bfdffed0eeb3c41980bb65cd18",
+  "ontologyMetadataSha256": "84873f0a59f6607d4e8903f7d9b1d6f1a2b13744a20d8269882758bc56b0dc35",
+  "sdkTreeSha256": "1bab81b0a7054300e85b385c843d9fd09c402243893a362caca9ed0b3fbde1cd",
   "fileCount": 18,
   "files": [
     {
@@ -48,7 +48,7 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "a883271cff653a529445f66769af07dbab93a44a1ae565089b64792997bf97a2"
+      "sha256": "d3b1cc83d8e5969ce7b55e12d97657318114cca8a8d3235b980dd9603bf35564"
     },
     {
       "path": "sdk/ontology/objects.ts",
